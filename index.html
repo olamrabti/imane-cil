@@ -387,7 +387,7 @@
           <div class="appointment-copy">
             <span class="eyebrow">Your next step</span>
             <h2>Let's get to know you.</h2>
-            <p>Tell us a little about what you need. Our team will be in touch to help find the right visit for you.</p>
+            <p>Explore the kinds of care available and preview a simple appointment request form.</p>
             <div class="contact-detail"><span aria-hidden="true">☎</span><span>Prefer to call?<br><strong>(555) 014-2040</strong></span></div>
             <div class="contact-detail"><span aria-hidden="true">◷</span><span>Monday–Friday, 8 am–5 pm<br>Same-week visits often available</span></div>
           </div>
@@ -398,6 +398,7 @@
             <div class="field"><label for="visit-type">I'm interested in</label><select id="visit-type" name="visit-type"><option value="">Choose a service</option><option>Primary care</option><option>Family health</option><option>Wellness visit</option><option>Virtual visit</option><option>Other</option></select></div>
             <div class="field full"><label for="message">How can we help?</label><textarea id="message" name="message" placeholder="Share a good time to reach you or any questions you have."></textarea></div>
             <button class="button" type="submit">Request a callback <span aria-hidden="true">→</span></button>
+            <p class="form-status">Demo only: don't enter personal health information. This form does not send or save requests.</p>
             <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
           </form>
         </div>
@@ -429,7 +430,7 @@
       });
       document.querySelector("#appointment-form").addEventListener("submit", (event) => {
         event.preventDefault();
-        document.querySelector("#form-status").textContent = "Thanks for reaching out. Our care team will be in touch soon.";
+        document.querySelector("#form-status").textContent = "Demo complete: your request was not sent or saved.";
         event.currentTarget.reset();
       });
       document.querySelector("#year").textContent = new Date().getFullYear();
