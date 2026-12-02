@@ -173,7 +173,7 @@
   }
 }
 
-@keyframes progress {
+@keyframes service-progress {
   from {
     transform: scaleX(0);
   }
@@ -182,8 +182,14 @@
   }
 }
 
-@utility animate-progress {
-  animation: progress linear both;
+.service-progress {
+  animation-name: service-progress;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+
+.service-copy-enter {
+  animation: fade 320ms var(--ease-out-strong) both;
 }
 
 @utility animate-bloom {

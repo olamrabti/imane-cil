@@ -15,7 +15,8 @@ const stagger = (step: number) => ({ animationDelay: `${120 + step * 70}ms` });
 
 export function Hero() {
   return (
-    <section id="top" className="relative overflow-clip border-b border-line bg-mist-soft">
+    <section id="top" className="relative overflow-clip bg-mist-soft">
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-line" />
       <div className="container-page grid items-end gap-8 pt-10 md:pt-16 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:pt-20">
         <div className="pb-2 lg:pb-24">
           <h1
@@ -58,11 +59,15 @@ export function Hero() {
             style={{ animationDelay: "260ms", animationDuration: "1000ms" }}
           />
           <figcaption
-            className="animate-rise absolute inset-x-0 bottom-3 mx-auto w-fit rounded-xl border border-line/80 bg-white px-4 py-2 text-center shadow-[0_6px_20px_rgb(26_33_99/0.08)] lg:inset-x-auto lg:bottom-6 lg:left-2 lg:mx-0 lg:rounded-2xl lg:px-5 lg:py-3.5 lg:text-left"
+            className="animate-rise absolute inset-x-0 bottom-0 z-10 mx-auto w-fit rounded-t-2xl border-x border-t border-line bg-white px-6 pt-3.5 pb-3 text-center lg:px-7 lg:pt-4 lg:pb-3.5"
             style={{ animationDelay: "620ms" }}
           >
-            <span className="block font-heading text-lg text-brand-deep lg:text-xl">{clinic.practitioner}</span>
-            <span className="text-xs text-slate-ink lg:text-sm">Kinésithérapeute, physiothérapeute</span>
+            <span className="block font-heading text-[1.375rem] leading-[1.1] font-medium tracking-[-0.02em] text-brand-deep lg:text-[1.625rem]">
+              Pt. {clinic.practitioner}
+            </span>
+            <span className="mt-1.5 block text-[0.6875rem] font-medium tracking-[0.13em] text-slate-ink uppercase">
+              Kinésithérapeute · Physiothérapeute
+            </span>
           </figcaption>
         </figure>
       </div>

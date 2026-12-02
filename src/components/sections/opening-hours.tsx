@@ -7,9 +7,8 @@ import { clinic } from "@/content/clinic";
 import {
   clinicTime,
   describeStatus,
-  formatDay,
   openStatus,
-  weekSchedule,
+  scheduleGroups,
   type ClinicTime,
 } from "@/lib/hours";
 
@@ -54,28 +53,38 @@ export function OpeningHours() {
 
   return (
     <div>
-      <div className="flex items-center justify-between gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <h3 className="font-sans text-base font-semibold text-brand-deep">Horaires</h3>
         {now && <StatusBadge now={now} />}
       </div>
-      <table className="mt-4 w-full text-[0.9375rem]">
+      <table className="mt-3.5 w-full text-[0.9375rem]">
         <caption className="sr-only">Horaires d’ouverture, heure du Maroc</caption>
         <tbody>
-          {weekSchedule.map((day) => {
-            const isToday = now?.isoDay === day.isoDay;
+          {scheduleGroups().map((group) => {
+            const isToday =
+              now !== null && now.isoDay >= group.fromIsoDay && now.isoDay <= group.toIsoDay;
             return (
               <tr
-                key={day.isoDay}
+                key={group.days}
                 aria-current={isToday ? "date" : undefined}
-                className={cn("border-b border-line last:border-0", isToday && "font-semibold text-brand-deep")}
+                className="border-b border-line/80 last:border-0"
               >
-                <th scope="row" className="py-2.5 text-start font-[inherit]">
-                  {day.label}
+                <th
+                  scope="row"
+                  className={cn(
+                    "py-2.5 pr-4 text-start whitespace-nowrap",
+                    isToday ? "font-semibold text-brand-deep" : "font-normal text-ink",
+                  )}
+                >
+                  {group.days}
                 </th>
-                <td className="py-2.5 text-end tabular-nums text-slate-ink">
-                  <span className={cn(isToday && "text-brand-deep")}>
-                    {formatDay(day)}
-                  </span>
+                <td
+                  className={cn(
+                    "py-2.5 text-end tabular-nums",
+                    isToday ? "font-semibold text-brand-deep" : "font-normal text-slate-ink",
+                  )}
+                >
+                  {group.hours}
                 </td>
               </tr>
             );

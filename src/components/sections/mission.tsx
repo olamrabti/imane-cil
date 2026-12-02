@@ -7,8 +7,8 @@ import { mission } from "@/content/clinic";
 
 export function Mission() {
   return (
-    <section id="mission" className="py-24 md:py-32">
-      <div className="container-page grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-24">
+    <section id="mission" className="py-20 md:py-24">
+      <div className="container-page grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-20">
         <div className="relative order-last grid grid-cols-[1.2fr_1fr] items-start gap-4 lg:order-first">
           <Reveal className="overflow-hidden rounded-3xl">
             <Image
@@ -19,7 +19,7 @@ export function Mission() {
               className="aspect-[4/5] w-full object-cover"
             />
           </Reveal>
-          <Reveal className="mt-20 overflow-hidden rounded-3xl" delay={0.15}>
+          <Reveal className="mt-12 overflow-hidden rounded-3xl sm:mt-16" delay={0.15}>
             <Image
               src={accompagnement}
               alt="La thérapeute tient les mains d’une patiente pour la rassurer"

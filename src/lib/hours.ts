@@ -51,12 +51,16 @@ export function formatDay(day: DaySchedule) {
   return day.intervals.length === 0 ? "Fermé" : formatIntervals(day.intervals);
 }
 
-/** Groups consecutive open days that share the same hours, e.g. "Lundi – Vendredi". */
-export function scheduleSummary() {
+/** Groups consecutive days that share the same hours, e.g. "Lundi – Vendredi". */
+export function scheduleGroups() {
   const groups: { first: DaySchedule; last: DaySchedule }[] = [];
-  for (const day of weekSchedule.filter((d) => d.intervals.length > 0)) {
+  for (const day of weekSchedule) {
     const previous = groups.at(-1);
-    if (previous && previous.last.intervals === day.intervals && previous.last.isoDay === day.isoDay - 1) {
+    const sameHours =
+      previous !== undefined &&
+      (previous.last.intervals === day.intervals ||
+        (previous.last.intervals.length === 0 && day.intervals.length === 0));
+    if (sameHours && previous.last.isoDay === day.isoDay - 1) {
       previous.last = day;
     } else {
       groups.push({ first: day, last: day });
@@ -64,8 +68,15 @@ export function scheduleSummary() {
   }
   return groups.map(({ first, last }) => ({
     days: first === last ? first.label : `${first.label} – ${last.label}`,
-    hours: formatIntervals(first.intervals),
+    hours: formatDay(first),
+    fromIsoDay: first.isoDay,
+    toIsoDay: last.isoDay,
   }));
+}
+
+/** Open days only, grouped for compact summaries (e.g. footer). */
+export function scheduleSummary() {
+  return scheduleGroups().filter((group) => group.hours !== "Fermé");
 }
 
 export function clinicTime(date: Date, timeZone: string): ClinicTime {

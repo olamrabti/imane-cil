@@ -3,8 +3,9 @@ import { Atkinson_Hyperlegible_Next, Newsreader } from "next/font/google";
 
 import { Toaster } from "@/components/ui/sonner";
 import { clinic } from "@/content/clinic";
-import { services } from "@/content/services";
-import { formatMinutes, weekSchedule } from "@/lib/hours";
+import { keywords, siteDescription, siteTitle } from "@/content/seo";
+import { siteUrl } from "@/lib/site";
+import { structuredData } from "@/lib/structured-data";
 import "./globals.css";
 
 const newsreader = Newsreader({
@@ -21,55 +22,57 @@ const atkinson = Atkinson_Hyperlegible_Next({
   fallback: ["system-ui", "sans-serif"],
 });
 
-const description =
-  "Kinésithérapie, physiothérapie, rééducation périnéale, préparation à l’accouchement et drainage lymphatique à Errachidia. Une prise en charge personnalisée, humaine et bienveillante.";
-
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
-  title: `${clinic.name}, kinésithérapie et physiothérapie à Errachidia`,
-  description,
+  metadataBase: siteUrl,
+  title: { default: siteTitle, template: `%s | ${clinic.name}` },
+  description: siteDescription,
+  keywords,
+  applicationName: clinic.name,
+  authors: [{ name: clinic.practitioner }],
+  creator: clinic.practitioner,
+  publisher: clinic.fullName,
+  category: "health",
+  alternates: { canonical: "/" },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
     title: clinic.fullName,
-    description,
+    description: siteDescription,
+    url: "/",
+    siteName: clinic.name,
     locale: "fr_MA",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: clinic.fullName,
+    description: siteDescription,
+  },
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION,
+    other: process.env.BING_SITE_VERIFICATION
+      ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION }
+      : undefined,
+  },
+  other: {
+    "geo.region": "MA-08",
+    "geo.placename": clinic.address.city,
+    "geo.position": `${clinic.geo.lat};${clinic.geo.lng}`,
+    ICBM: `${clinic.geo.lat}, ${clinic.geo.lng}`,
   },
 };
 
 export const viewport: Viewport = {
   themeColor: "#ffffff",
-};
-
-const dayNames = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
-
-const structuredData = {
-  "@context": "https://schema.org",
-  "@type": "Physiotherapy",
-  name: clinic.fullName,
-  description,
-  telephone: clinic.phone.e164,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: clinic.address.street,
-    addressLocality: clinic.address.city,
-    postalCode: clinic.address.postalCode,
-    addressCountry: clinic.address.country,
-  },
-  geo: { "@type": "GeoCoordinates", latitude: clinic.geo.lat, longitude: clinic.geo.lng },
-  hasMap: clinic.mapsUrl,
-  availableLanguage: ["fr", "ar"],
-  openingHoursSpecification: weekSchedule.flatMap((day) =>
-    day.intervals.map((interval) => ({
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: dayNames[day.isoDay - 1],
-      opens: formatMinutes(interval.open),
-      closes: formatMinutes(interval.close),
-    })),
-  ),
-  availableService: services.map((service) => ({
-    "@type": "MedicalTherapy",
-    name: service.name,
-  })),
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -80,7 +83,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Toaster position="top-center" />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
         />
       </body>
     </html>

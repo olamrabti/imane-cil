@@ -16,6 +16,10 @@ export const clinic = {
   rating: { value: 4.9, count: 19 },
   languages: ["Français", "Arabe"],
   timeZone: "Africa/Casablanca",
+  socials: {
+    instagram: "https://www.instagram.com/imane_lamrabti/",
+    facebook: "https://www.facebook.com/people/ptimane-lamrabti/61575942232660/",
+  },
 } as const;
 
 export const mission =

@@ -1,6 +1,12 @@
 import { Logo } from "@/components/brand/logo";
+import { FacebookIcon, InstagramIcon } from "@/components/brand/social-icons";
 import { clinic, navigation } from "@/content/clinic";
 import { scheduleSummary } from "@/lib/hours";
+
+const socialLinks = [
+  { icon: InstagramIcon, label: "Instagram", href: clinic.socials.instagram },
+  { icon: FacebookIcon, label: "Facebook", href: clinic.socials.facebook },
+] as const;
 
 export function SiteFooter() {
   return (
@@ -11,6 +17,21 @@ export function SiteFooter() {
           <p className="mt-5 max-w-sm text-[0.9375rem]">
             {clinic.address.street}, {clinic.address.city} {clinic.address.postalCode}, Maroc
           </p>
+          <ul className="mt-5 flex items-center gap-2.5">
+            {socialLinks.map(({ icon: Icon, label, href }) => (
+              <li key={label}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={label}
+                  className="grid size-10 place-items-center rounded-full border border-white/15 text-white/80 transition-colors duration-150 hover:border-white/35 hover:bg-white/10 hover:text-white focus-visible:ring-3 focus-visible:ring-ring/60 focus-visible:outline-none"
+                >
+                  <Icon aria-hidden className="size-[1.125rem]" />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
         <nav aria-label="Pied de page">
           <ul className="grid gap-2.5 text-[0.9375rem]">
