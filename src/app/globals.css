@@ -1,0 +1,203 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@theme inline {
+  --font-sans: var(--font-atkinson);
+  --font-heading: var(--font-newsreader);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+}
+
+/* Brand palette, sampled from the centre's logo and its watercolour background. */
+@theme {
+  --color-brand: #28328c;
+  --color-brand-deep: #1a2163;
+  --color-royal: #3a5fa3;
+  --color-sky: #4a9acb;
+  --color-mist: #e8f0f9;
+  --color-mist-soft: #f4f8fc;
+  --color-ink: #161b3d;
+  --color-slate-ink: #4b5277;
+  --color-line: #d5deec;
+
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+:root {
+  --background: #ffffff;
+  --foreground: var(--color-ink);
+  --card: #ffffff;
+  --card-foreground: var(--color-ink);
+  --popover: #ffffff;
+  --popover-foreground: var(--color-ink);
+  --primary: var(--color-brand);
+  --primary-foreground: #ffffff;
+  --secondary: var(--color-mist);
+  --secondary-foreground: var(--color-brand-deep);
+  --muted: var(--color-mist-soft);
+  --muted-foreground: var(--color-slate-ink);
+  --accent: var(--color-mist);
+  --accent-foreground: var(--color-brand-deep);
+  --destructive: #c0392b;
+  --border: var(--color-line);
+  --input: var(--color-line);
+  --ring: var(--color-sky);
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-heading text-brand-deep;
+    font-optical-sizing: auto;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@utility container-page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 76rem;
+  padding-inline: 1.25rem;
+
+  @media (width >= 40rem) {
+    padding-inline: 2rem;
+  }
+}
+
+/* Scroll-linked chrome: the header gains its edge and the mobile call bar slides in, without JavaScript. */
+@keyframes elevate {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes dock {
+  from {
+    transform: translateY(110%);
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  .header-edge {
+    animation: elevate linear both;
+    animation-timeline: scroll();
+    animation-range: 0 6rem;
+  }
+
+  .call-dock {
+    animation: dock linear both;
+    animation-timeline: scroll();
+    animation-range: 60vh 75vh;
+  }
+}
+
+/* Hero entrance: one orchestrated sequence on first paint. CSS keeps it smooth while the page hydrates. */
+@keyframes bloom {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@utility animate-progress {
+  animation: progress linear both;
+}
+
+@utility animate-bloom {
+  animation: bloom 1400ms var(--ease-out-strong) both;
+}
+
+@utility animate-rise {
+  animation: rise 800ms var(--ease-out-strong) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-bloom,
+  .animate-rise {
+    animation-name: fade;
+    animation-duration: 400ms;
+  }
+}
