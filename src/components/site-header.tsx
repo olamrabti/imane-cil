@@ -8,7 +8,7 @@ import { navigation } from "@/content/clinic";
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 bg-white/85 backdrop-blur-md">
-      <div className="container-page flex h-[4.5rem] items-center justify-between gap-8">
+      <div className="container-page flex h-[4.5rem] items-center justify-between gap-4 lg:gap-8">
         <Logo />
 
         <nav aria-label="Navigation principale" className="hidden lg:block">

@@ -125,6 +125,16 @@
   }
 }
 
+.container-bleed {
+  padding-inline: max(1.25rem, calc((100% - 76rem) / 2 + 1.25rem));
+}
+
+@media (width >= 40rem) {
+  .container-bleed {
+    padding-inline: max(2rem, calc((100% - 76rem) / 2 + 2rem));
+  }
+}
+
 /* Scroll-linked chrome: the header gains its edge and the mobile call bar slides in, without JavaScript. */
 @keyframes elevate {
   from {
